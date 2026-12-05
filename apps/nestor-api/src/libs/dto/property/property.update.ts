@@ -1,6 +1,5 @@
 import { Field, InputType, Int } from '@nestjs/graphql';
 import { IsInt, IsNotEmpty, IsOptional, Length, Min } from 'class-validator';
-import { MemberStatus, MemberType } from '../../enums/member.enum';
 import { Types } from 'mongoose';
 import { PropertyLocation, PropertyStatus, PropertyType } from '../../enums/property.enum';
 
@@ -31,6 +30,14 @@ export class PropertyUpdate {
 	@Length(3, 100)
 	@Field(() => String, { nullable: true })
 	propertyTitle?: string;
+
+	@IsOptional()
+	@Field(() => Number, { nullable: true })
+	propertyPrice?: number;
+
+	@IsOptional()
+	@Field(() => Number, { nullable: true })
+	propertySquare: number;
 
 	@IsOptional()
 	@IsInt()
