@@ -48,7 +48,7 @@ export class BoardArticleResolver {
 		@Args('input') input: BoardArticleUpdate,
 		@AuthMember('_id') memberId: Types.ObjectId,
 	): Promise<BoardArticle> {
-		console.log('Query: updateBoardArticle');
+		console.log('Mutation: updateBoardArticle');
 		input._id = shapeIntoMongoObjectId(input._id);
 		return await this.boardArticleService.updateBoardArticle(memberId, input);
 	}
