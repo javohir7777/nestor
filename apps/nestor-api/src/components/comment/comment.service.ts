@@ -62,11 +62,9 @@ export class CommentService {
 
 	public async updateComment(memberId: Types.ObjectId, input: CommentUpdate): Promise<Comment> {
 		const { _id } = input;
-		const result = await this.commentModel.findOneAndUpdate(
-			{ _id, memberId, commentStatus: CommentStatus.ACTIVE },
-			input,
-			{ new: true },
-		).exec();
+		const result = await this.commentModel
+			.findOneAndUpdate({ _id, memberId, commentStatus: CommentStatus.ACTIVE }, input, { new: true })
+			.exec();
 		if (!result) throw new InternalServerErrorException(Message.UPDATE_FAILED);
 		return result;
 	}
@@ -97,5 +95,12 @@ export class CommentService {
 		if (!result.length) throw new InternalServerErrorException(Message.NO_DATA_FOUND);
 
 		return result[0];
+	}
+
+	public async removeCommentByAdmin(input: Types.ObjectId): Promise<Comment> {
+		const result = await this.commentModel.findByIdAndDelete(input);
+		if (!result) throw new InternalServerErrorException(Message.REMOVE_FAILED);
+
+		return result;
 	}
 }
