@@ -1,7 +1,7 @@
 import { Field, Int, ObjectType } from '@nestjs/graphql';
 import { Types } from 'mongoose';
-import { CommentGroup, CommentStatus } from '../../enums/comment.enum';
-import { Member, TotalCounter } from '../member/member';
+import { CommentGroup, CommentStatus } from '../../../../../../../nestor/apps/nestor-api/src/libs/enums/comment.enum';
+import { Member, TotalCounter } from '../../../../../../../nestor/apps/nestor-api/src/libs/dto/member/member';
 
 @ObjectType()
 export class Comment {
