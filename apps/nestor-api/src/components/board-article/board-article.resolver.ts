@@ -66,7 +66,7 @@ export class BoardArticleResolver {
 	@UseGuards(AuthGuard)
 	@Mutation(() => BoardArticle)
 	public async likeTargetBoardArticle(
-		@Args('articleId') input: String,
+		@Args('articleId') input: string,
 		@AuthMember('_id') memberId: Types.ObjectId,
 	): Promise<BoardArticle> {
 		console.log('Mutation: likeTargetBoardArticle');

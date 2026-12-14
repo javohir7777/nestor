@@ -4,13 +4,14 @@ import { FollowResolver } from './follow.resolver';
 import { FollowService } from './follow.service';
 import { AuthModule } from '../auth/auth.module';
 import { MemberModule } from '../member/member.module';
+import FollowSchema from '../../schemas/Follow.model';
 
 @Module({
 	imports: [
 		MongooseModule.forFeature([
 			{
 				name: 'Follow',
-				schema: FollowModule,
+				schema: FollowSchema,
 			},
 		]),
 		AuthModule,
