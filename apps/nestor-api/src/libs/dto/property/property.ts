@@ -79,6 +79,7 @@ export class Property {
 	updatedAt: Date;
 
 	/** from aggregation **/
+	
 	@Field(() => [MeLiked], { nullable: true })
 	meLiked?: MeLiked[];
 

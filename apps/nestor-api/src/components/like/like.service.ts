@@ -4,23 +4,23 @@ import { Model } from 'mongoose';
 import { LikeInput } from '../../libs/dto/like/like.input';
 import { T } from '../../libs/types/comman';
 import { Message } from '../../libs/enums/common.enum';
-import { MeLiked } from '../../libs/dto/like/like';
+import { Like, MeLiked } from '../../libs/dto/like/like';
 
 @Injectable()
 export class LikeService {
-	constructor(@InjectModel('Like') private readonly LikeModel: Model<Comment>) {}
+	constructor(@InjectModel('Like') private readonly likeModel: Model<Like>) {}
 
 	public async likeToggle(input: LikeInput): Promise<number> {
-		const search: T = { memberId: input.memberId, likeRefId: input.likeRefId, likeGroup: input.likeGroup },
-			exist = await this.LikeModel.findOne(search).exec();
+		const search: T = { memberId: input.memberId, likeRefId: input.likeRefId },
+			exist = await this.likeModel.findOne(search).exec();
 		let modifier = 1;
 
 		if (exist) {
-			await this.LikeModel.findOneAndDelete(search).exec();
+			await this.likeModel.findOneAndDelete(search).exec();
 			modifier = -1;
 		} else {
 			try {
-				await this.LikeModel.create(search);
+				await this.likeModel.create(input);
 			} catch (err) {
 				console.log('Error, Service.model:', err instanceof Error ? err.message : err);
 				throw new BadRequestException(Message.CREATE_FAILED);
@@ -28,13 +28,12 @@ export class LikeService {
 		}
 
 		console.log(`- Like modifier ${modifier} -`);
-
 		return modifier;
 	}
 
 	public async checkLikeExistence(input: LikeInput): Promise<MeLiked[]> {
 		const { memberId, likeRefId } = input;
-		const result = await this.LikeModel.findOne({ memberId, likeRefId }).exec();
+		const result = await this.likeModel.findOne({ memberId, likeRefId }).exec();
 		return result ? [{ memberId, likeRefId, myFavorite: true }] : [];
 	}
 }
