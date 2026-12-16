@@ -2,7 +2,7 @@ import { BadRequestException, Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { LikeInput } from '../../libs/dto/like/like.input';
-import { T } from '../../libs/types/comman';
+import { T } from '../../libs/types/common';
 import { Message } from '../../libs/enums/common.enum';
 import { Like, MeLiked } from '../../libs/dto/like/like';
 

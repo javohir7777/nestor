@@ -2,10 +2,10 @@ import { BadRequestException, Injectable, InternalServerErrorException } from '@
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import { MemberService } from '../member/member.service';
-import { Follower, Following, Followings } from '../../libs/dto/follow/follow';
+import { Follower, Followers, Following, Followings } from '../../libs/dto/follow/follow';
 import { Direction, Message } from '../../libs/enums/common.enum';
 import { FollowInquiry } from '../../libs/dto/follow/follow.input';
-import { T } from '../../libs/types/comman';
+import { T } from '../../libs/types/common';
 import { lookupFollowerData, lookupFollowingData } from '../../libs/config';
 
 @Injectable()
@@ -65,7 +65,7 @@ export class FollowService {
 		const result = await this.followModel
 			.aggregate([
 				{ $match: match },
-				{ $sort: { createAt: Direction.DESC } },
+				{ $sort: { createdAt: Direction.DESC } },
 				{
 					$facet: {
 						list: [
@@ -86,7 +86,7 @@ export class FollowService {
 		return result[0];
 	}
 
-	public async getMemberFollowers(memberId: Types.ObjectId, input: FollowInquiry): Promise<Followings> {
+	public async getMemberFollowers(memberId: Types.ObjectId, input: FollowInquiry): Promise<Followers> {
 		const { page, limit, search } = input;
 		if (!search?.followingId) throw new InternalServerErrorException(Message.BAD_REQUEST);
 
@@ -96,7 +96,7 @@ export class FollowService {
 		const result = await this.followModel
 			.aggregate([
 				{ $match: match },
-				{ $sort: { createAt: Direction.DESC } },
+				{ $sort: { createdAt: Direction.DESC } },
 				{
 					$facet: {
 						list: [
