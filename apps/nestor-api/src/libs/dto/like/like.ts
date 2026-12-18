@@ -1,6 +1,7 @@
 import { Field, ObjectType } from '@nestjs/graphql';
 import { LikeGroup } from '../../enums/like.enum';
 import { Types } from 'mongoose';
+import { Property } from '../property/property';
 
 @ObjectType()
 export class MeLiked {
@@ -33,4 +34,8 @@ export class Like {
 
 	@Field(() => Date)
 	updatedAt: Date;
+
+	/** from aggregation **/
+	@Field(() => [Property])
+	favoriteProperty: Property[];
 }
