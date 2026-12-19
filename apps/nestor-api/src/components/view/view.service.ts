@@ -11,28 +11,28 @@ import { lookupVisit } from '../../libs/config';
 
 @Injectable()
 export class ViewService {
-	constructor(@InjectModel('View') private readonly viewModule: Model<View>) {}
+	constructor(@InjectModel('View') private readonly viewModel: Model<View>) {}
 
 	public async recordView(input: ViewInput): Promise<View | null> {
 		const viewExic = await this.checkViewExistence(input);
 
 		if (!viewExic) {
 			console.log('- New View Insert -');
-			return await this.viewModule.create(input);
+			return await this.viewModel.create(input);
 		} else return null;
 	}
 
 	private async checkViewExistence(input: ViewInput): Promise<View | null> {
 		const { memberId, viewRefId } = input;
 		const search: T = { memberId: memberId, viewRefId: viewRefId };
-		return await this.viewModule.findOne(search).exec();
+		return await this.viewModel.findOne(search).exec();
 	}
 
 	public async getVisitedProperties(memberId: Types.ObjectId, input: OrdinaryInput): Promise<Properties> {
 		const { page, limit } = input;
 		const match: T = { viewGroup: ViewGroup.PROPERTY, memberId };
 
-		const data: T = await this.viewModule
+		const data: T = await this.viewModel
 			.aggregate([
 				{ $match: match },
 				{ $sort: { updatedAt: -1 } },
